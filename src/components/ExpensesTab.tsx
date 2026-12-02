@@ -10,14 +10,12 @@ import { ExpenseStatusBadge } from './StatusBadge';
 
 interface ExpensesTabProps {
   expenses: ExpenseItem[];
-  isAdmin: boolean;
   onToggleInclude: (id: string) => void;
   onOpenAdminAdd: () => void;
 }
 
 export const ExpensesTab: React.FC<ExpensesTabProps> = ({
   expenses,
-  isAdmin,
   onToggleInclude,
   onOpenAdminAdd,
 }) => {
@@ -62,12 +60,12 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
 
   return (
     <div className="space-y-4">
-      {isAdmin && gangajali && (
+      {gangajali && (
         <div className="flex flex-wrap items-center justify-between gap-3 border border-amber-300 bg-amber-50 px-4 py-2.5 text-xs">
           <div className="flex items-center gap-2 text-amber-950">
             <Sparkles className="h-4 w-4 text-[#C2592B]" />
             <span>
-              <strong>Admin Quick-Toggle:</strong> Gangajali ₹50 (29 Nov, Kotak
+              <strong>Optional Kotak Item:</strong> Gangajali ₹50 (29 Nov, Kotak
               Ref ••••4068) is currently{' '}
               <strong>{gangajali.include ? 'INCLUDED' : 'EXCLUDED'}</strong>.
             </span>
@@ -147,7 +145,7 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
           <table className="excel-table min-w-[680px] text-left text-xs sm:text-sm">
             <thead>
               <tr>
-                {isAdmin && <th className="px-3 py-2">Inc</th>}
+                <th className="px-3 py-2">Inc</th>
                 <th className="px-3 py-2">Date</th>
                 <th className="px-3 py-2">Item</th>
                 <th className="px-3 py-2">Category</th>
@@ -164,23 +162,21 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
                     e.include ? 'hover:bg-zinc-50' : 'bg-zinc-100/70 opacity-55'
                   }
                 >
-                  {isAdmin && (
-                    <td className="px-3 py-2">
-                      <button
-                        onClick={() => onToggleInclude(e.id)}
-                        title={
-                          e.include ? 'Click to exclude' : 'Click to include'
-                        }
-                        className="text-[#115E59] hover:opacity-80"
-                      >
-                        {e.include ? (
-                          <ToggleRight className="h-5 w-5 text-[#115E59]" />
-                        ) : (
-                          <ToggleLeft className="h-5 w-5 text-zinc-400" />
-                        )}
-                      </button>
-                    </td>
-                  )}
+                  <td className="px-3 py-2">
+                    <button
+                      onClick={() => onToggleInclude(e.id)}
+                      title={
+                        e.include ? 'Click to exclude' : 'Click to include'
+                      }
+                      className="text-[#115E59] hover:opacity-80"
+                    >
+                      {e.include ? (
+                        <ToggleRight className="h-5 w-5 text-[#115E59]" />
+                      ) : (
+                        <ToggleLeft className="h-5 w-5 text-zinc-400" />
+                      )}
+                    </button>
+                  </td>
                   <td className="px-3 py-2 text-xs font-medium text-zinc-600 whitespace-nowrap">
                     {e.date}
                   </td>
@@ -222,7 +218,7 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
             <tfoot>
               <tr className="bg-[#F4F4F5] font-bold">
                 <td
-                  colSpan={isAdmin ? 6 : 5}
+                  colSpan={6}
                   className="px-3 py-2.5 text-xs uppercase tracking-wider text-zinc-700"
                 >
                   Filtered Included Total (

@@ -5,8 +5,6 @@ import {
   ShieldCheck,
   Receipt,
   Handshake,
-  Lock,
-  Unlock,
   SlidersHorizontal,
   FileSpreadsheet,
 } from 'lucide-react';
@@ -52,7 +50,6 @@ export function App() {
 
   const [activeTab, setActiveTab] = useState<TabId>('overview');
   const [selectedPerson, setSelectedPerson] = useState<PersonName>('Abhijit');
-  const [isAdmin, setIsAdmin] = useState(false);
   const [adminModalOpen, setAdminModalOpen] = useState(false);
 
   useEffect(() => {
@@ -66,9 +63,6 @@ export function App() {
         setSelectedPerson(matched);
         setActiveTab('myshare');
       }
-    }
-    if (params.get('admin') === '1') {
-      setIsAdmin(true);
     }
   }, []);
 
@@ -130,19 +124,6 @@ export function App() {
     setAdminModalOpen(false);
   };
 
-  const toggleAdmin = () => {
-    if (isAdmin) {
-      setIsAdmin(false);
-      return;
-    }
-    const pass = window.prompt(
-      'Enter admin passcode (hint: vrindavan) or leave blank if using ?admin=1:'
-    );
-    if (pass !== null && pass.trim().toLowerCase() === 'vrindavan') {
-      setIsAdmin(true);
-    }
-  };
-
   const navItems: { id: TabId; label: string; icon: React.ReactNode }[] = [
     {
       id: 'overview',
@@ -191,35 +172,12 @@ export function App() {
           </div>
 
           <div className="flex items-center gap-2">
-            {isAdmin && (
-              <button
-                onClick={() => setAdminModalOpen(true)}
-                className="inline-flex items-center gap-1.5 border border-[#9A3412] bg-[#C2592B] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#9A3412]"
-              >
-                <SlidersHorizontal className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">Manage / Export</span>
-              </button>
-            )}
             <button
-              onClick={toggleAdmin}
-              title={isAdmin ? 'Exit Admin Mode' : 'Unlock Admin Mode'}
-              className={`inline-flex items-center gap-1.5 border px-3 py-1.5 text-xs font-semibold transition-colors ${
-                isAdmin
-                  ? 'border-emerald-400 bg-emerald-50 text-emerald-800'
-                  : 'border-zinc-300 bg-zinc-50 text-zinc-700 hover:bg-zinc-100'
-              }`}
+              onClick={() => setAdminModalOpen(true)}
+              className="inline-flex items-center gap-1.5 border border-[#0F5132] bg-[#115E59] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#0F4C48]"
             >
-              {isAdmin ? (
-                <>
-                  <Unlock className="h-3.5 w-3.5 text-emerald-700" />
-                  <span className="hidden sm:inline">Admin On</span>
-                </>
-              ) : (
-                <>
-                  <Lock className="h-3.5 w-3.5" />
-                  <span className="hidden sm:inline">Admin</span>
-                </>
-              )}
+              <SlidersHorizontal className="h-3.5 w-3.5" />
+              <span>Manage / Export</span>
             </button>
           </div>
         </div>
@@ -272,7 +230,6 @@ export function App() {
         {activeTab === 'expenses' && (
           <ExpensesTab
             expenses={expenses}
-            isAdmin={isAdmin}
             onToggleInclude={handleToggleInclude}
             onOpenAdminAdd={() => setAdminModalOpen(true)}
           />
