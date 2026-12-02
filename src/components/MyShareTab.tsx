@@ -7,11 +7,15 @@ import {
   Check,
   Clock,
   Building2,
+  ExternalLink,
+  Copy,
 } from 'lucide-react';
 import { ExpenseItem, FriendPayment, PersonName } from '../types';
+import { TRIP_META } from '../data/tripData';
 import {
   PEOPLE,
   TripCalculationResult,
+  buildUpiPayLink,
   formatINR,
   formatINRCompact,
   getPersonLedger,
@@ -39,6 +43,7 @@ export const MyShareTab: React.FC<MyShareTabProps> = ({
   const [sortKey, setSortKey] = useState<SortKey>('date');
   const [sortAsc, setSortAsc] = useState(true);
   const [copiedLink, setCopiedLink] = useState(false);
+  const [copiedUpi, setCopiedUpi] = useState(false);
 
   const summary = calc.summaries[selectedPerson];
   const ledger = useMemo(
@@ -169,6 +174,43 @@ export const MyShareTab: React.FC<MyShareTabProps> = ({
               <div className="font-mono-num mt-0.5 text-3xl font-bold text-amber-900">
                 {formatINR(summary.owesAkshat)}
               </div>
+              {summary.owesAkshat > 0.01 && (
+                <div className="mt-2.5 flex flex-wrap items-center gap-2 sm:justify-end">
+                  <a
+                    href={buildUpiPayLink(
+                      TRIP_META.upiPlaceholder,
+                      'Akshat Singh',
+                      summary.owesAkshat,
+                      `Vrindavan Trip - ${selectedPerson}`
+                    )}
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#115E59] px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#0F4C48]"
+                  >
+                    Pay {formatINR(summary.owesAkshat)} via UPI
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      navigator.clipboard.writeText(TRIP_META.upiPlaceholder);
+                      setCopiedUpi(true);
+                      setTimeout(() => setCopiedUpi(false), 2000);
+                    }}
+                    className="inline-flex items-center gap-1 rounded-xl border border-amber-300/80 bg-white/90 px-2.5 py-2 text-[11px] font-medium text-[#1C1917] hover:bg-white"
+                  >
+                    {copiedUpi ? (
+                      <>
+                        <Check className="h-3 w-3 text-emerald-600" />
+                        UPI copied
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3 w-3 text-[#C2592B]" />
+                        {TRIP_META.upiPlaceholder}
+                      </>
+                    )}
+                  </button>
+                </div>
+              )}
             </div>
           ) : (
             <div className="rounded-2xl border border-teal-300/70 bg-teal-50/90 px-5 py-3.5 text-left sm:text-right">

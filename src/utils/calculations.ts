@@ -39,6 +39,22 @@ export function formatINRCompact(amount: number): string {
   return formatINR(amount, hasDecimals ? 2 : 0);
 }
 
+export function buildUpiPayLink(
+  upiId: string,
+  payeeName: string,
+  amount: number,
+  note: string
+): string {
+  const params = new URLSearchParams({
+    pa: upiId.trim(),
+    pn: payeeName,
+    am: amount.toFixed(2),
+    cu: 'INR',
+    tn: note,
+  });
+  return `upi://pay?${params.toString()}`;
+}
+
 export function getSplitCount(category: ExpenseItem['category']): number {
   if (category === 'Group') return 6;
   return 2;

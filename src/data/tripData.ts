@@ -4,7 +4,7 @@ export const TRIP_META = {
   title: 'Vrindavan · Barsana · Mathura',
   dates: '29 Nov – 1 Dec 2026',
   organiser: 'Akshat',
-  upiPlaceholder: 'akshat@upi',
+  upiPlaceholder: 'an.akshat@slc',
   statementNote:
     'Bank statements (Kotak & Slice) list UPI transactions in exact chronological order per day without HH:MM timestamps. References are masked to the last 4 digits for privacy.',
   excludedSummary: {

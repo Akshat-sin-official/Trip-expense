@@ -6,11 +6,13 @@ import {
   MessageCircle,
   Info,
   Sparkles,
+  ExternalLink,
 } from 'lucide-react';
 import { PersonName } from '../types';
 import {
   FRIENDS,
   TripCalculationResult,
+  buildUpiPayLink,
   formatINR,
   formatINRCompact,
 } from '../utils/calculations';
@@ -111,8 +113,24 @@ export const SettlementTab: React.FC<SettlementTabProps> = ({ calc }) => {
                   <p className="text-xs text-[#6B6257]">{t.reason}</p>
                 </div>
 
-                <div className="font-mono-num text-xl font-bold text-[#1C1917]">
-                  {formatINR(t.amount)}
+                <div className="flex flex-wrap items-center gap-3">
+                  <div className="font-mono-num text-xl font-bold text-[#1C1917]">
+                    {formatINR(t.amount)}
+                  </div>
+                  {t.to === 'Akshat' && (
+                    <a
+                      href={buildUpiPayLink(
+                        upiId,
+                        'Akshat Singh',
+                        t.amount,
+                        `Vrindavan Trip - ${t.from}`
+                      )}
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-[#115E59] px-3 py-1.5 text-xs font-semibold text-white shadow-2xs hover:bg-[#0F4C48]"
+                    >
+                      Pay via UPI
+                      <ExternalLink className="h-3.5 w-3.5" />
+                    </a>
+                  )}
                 </div>
               </div>
             );
