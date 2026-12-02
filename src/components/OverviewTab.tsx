@@ -11,7 +11,7 @@ import {
   Cell,
   Legend,
 } from 'recharts';
-import { ArrowRight, IndianRupee, Users, Wallet, Sparkles } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { ExpenseItem, PersonName } from '../types';
 import {
   FRIENDS,
@@ -27,7 +27,7 @@ interface OverviewTabProps {
   onSelectPerson: (person: PersonName) => void;
 }
 
-const CHART_COLORS = ['#C2592B', '#115E59', '#D97706', '#57534E', '#0284C7'];
+const CHART_COLORS = ['#115E59', '#C2592B', '#D97706', '#52525B', '#0284C7'];
 
 export const OverviewTab: React.FC<OverviewTabProps> = ({
   expenses,
@@ -96,251 +96,210 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
   );
 
   return (
-    <div className="space-y-6">
-      {/* Editorial Hero Summary */}
-      <section className="relative overflow-hidden rounded-3xl border border-[#E6DFD3] bg-gradient-to-br from-[#FFFDF9] via-[#FAF5EC] to-[#F3EADF] p-5 sm:p-7 shadow-sm">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-[#C2592B]/10 px-3 py-1 text-xs font-semibold tracking-wide text-[#9A3412]">
-              <Sparkles className="h-3.5 w-3.5" />
-              TRIP SUMMARY · {included.length} INCLUDED ITEMS
+    <div className="space-y-5">
+      {/* Top KPI Grid (Flat Excel Summary Bar) */}
+      <section className="border border-zinc-300 bg-white">
+        <div className="border-b border-zinc-300 bg-[#F4F4F5] px-4 py-2 text-xs font-bold uppercase tracking-wider text-zinc-700">
+          Trip Settlement Summary · {included.length} Included Rows
+        </div>
+        <div className="grid grid-cols-2 divide-x divide-y divide-zinc-200 sm:grid-cols-4 sm:divide-y-0">
+          <div className="p-4">
+            <div className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+              Total Trip Expense
             </div>
-            <h2 className="font-display mt-3 text-3xl font-semibold tracking-tight text-[#1C1917] sm:text-4xl">
+            <div className="font-mono-num mt-1 text-2xl font-bold text-zinc-900">
               {formatINR(calc.totalTripExpense)}
-            </h2>
-            <p className="mt-1 text-sm text-[#6B6257]">
-              Total trip expenditure across all 6 friends · Group pool{' '}
-              <span className="font-mono-num font-semibold text-[#1C1917]">
-                {formatINR(calc.groupTotal)}
-              </span>{' '}
-              ({formatINR(calc.perHeadGroup)}/head)
-            </p>
+            </div>
           </div>
-
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-            <div className="rounded-2xl border border-[#E6DFD3] bg-white/90 px-4 py-3">
-              <div className="flex items-center gap-1.5 text-xs font-medium text-[#6B6257]">
-                <Users className="h-3.5 w-3.5 text-[#115E59]" />
-                Group Per Head
-              </div>
-              <div className="font-mono-num mt-1 text-lg font-semibold text-[#1C1917]">
-                {formatINR(calc.perHeadGroup)}
-              </div>
+          <div className="p-4">
+            <div className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+              Group Pool (÷6)
             </div>
-            <div className="rounded-2xl border border-[#E6DFD3] bg-white/90 px-4 py-3">
-              <div className="flex items-center gap-1.5 text-xs font-medium text-[#6B6257]">
-                <Wallet className="h-3.5 w-3.5 text-[#C2592B]" />
-                Friends Paid
-              </div>
-              <div className="font-mono-num mt-1 text-lg font-semibold text-emerald-700">
-                {formatINRCompact(calc.totalReceivedFromFriends)}
-              </div>
+            <div className="font-mono-num mt-1 text-2xl font-bold text-zinc-900">
+              {formatINR(calc.groupTotal)}
             </div>
-            <div className="col-span-2 rounded-2xl border border-[#E6DFD3] bg-white/90 px-4 py-3 sm:col-span-1">
-              <div className="flex items-center gap-1.5 text-xs font-medium text-[#6B6257]">
-                <IndianRupee className="h-3.5 w-3.5 text-amber-600" />
-                Pending to Akshat
-              </div>
-              <div className="font-mono-num mt-1 text-lg font-semibold text-amber-700">
-                {formatINR(calc.totalOwedByFriends)}
-              </div>
+            <div className="font-mono-num text-[11px] text-zinc-500">
+              {formatINR(calc.perHeadGroup)} / head
+            </div>
+          </div>
+          <div className="p-4">
+            <div className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+              Friends Paid
+            </div>
+            <div className="font-mono-num mt-1 text-2xl font-bold text-emerald-700">
+              {formatINRCompact(calc.totalReceivedFromFriends)}
+            </div>
+          </div>
+          <div className="p-4">
+            <div className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+              Pending to Akshat
+            </div>
+            <div className="font-mono-num mt-1 text-2xl font-bold text-amber-700">
+              {formatINR(calc.totalOwedByFriends)}
             </div>
           </div>
         </div>
-
-        {/* Akshat Net Cash Back Callout */}
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E2D9CA] bg-white/80 px-4 py-3 text-xs sm:text-sm">
-          <div className="text-[#57534E]">
-            <span className="font-semibold text-[#1C1917]">
-              Akshat’s own share:
-            </span>{' '}
-            <span className="font-mono-num font-medium">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-zinc-300 bg-[#FAFAFA] px-4 py-2 text-xs text-zinc-700">
+          <span>
+            <strong>Akshat’s own share:</strong>{' '}
+            <span className="font-mono-num">
               {formatINR(calc.akshatPersonalShare)}
             </span>{' '}
-            ·{' '}
-            <span className="font-semibold text-[#1C1917]">
-              Bike reimbursement to Shubham:
-            </span>{' '}
-            <span className="font-mono-num font-medium text-[#C2592B]">
+            · <strong>Bike reimbursement to Shubham:</strong>{' '}
+            <span className="font-mono-num text-[#C2592B]">
               {formatINRCompact(calc.bikeReimbursementToShubham)}
             </span>
-          </div>
-          <div className="font-medium text-[#115E59]">
+          </span>
+          <span className="font-semibold text-[#115E59]">
             Net cash back to Akshat:{' '}
             <span className="font-mono-num font-bold">
               {formatINR(calc.akshatNetCashAfterReimbursement)}
             </span>
-          </div>
+          </span>
         </div>
       </section>
 
-      {/* Who Owes What Grid */}
-      <section>
-        <div className="mb-3 flex items-baseline justify-between">
-          <div>
-            <h3 className="font-display text-xl font-semibold text-[#1C1917]">
-              Who Owes What
-            </h3>
-            <p className="text-xs text-[#6B6257]">
-              Tap any friend to open their personal item-wise ledger (“Aapka
-              hissa”)
-            </p>
-          </div>
+      {/* Excel-Style "Who Owes What" Settlement Table */}
+      <section className="border border-zinc-300 bg-white">
+        <div className="flex items-center justify-between border-b border-zinc-300 bg-[#F4F4F5] px-4 py-2">
+          <span className="text-xs font-bold uppercase tracking-wider text-zinc-700">
+            Settlement Sheet · Click any row to open personal ledger
+          </span>
         </div>
 
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {FRIENDS.map((friend) => {
-            const s = calc.summaries[friend];
-            const pct = Math.min(
-              100,
-              Math.round((s.paidToAkshat / (s.totalShare || 1)) * 100)
-            );
-            return (
-              <button
-                key={friend}
-                onClick={() => onSelectPerson(friend)}
-                className="group flex flex-col justify-between rounded-2xl border border-[#E6DFD3] bg-white p-4 text-left transition-all hover:-translate-y-0.5 hover:border-[#C2592B]/50 hover:shadow-md"
-              >
-                <div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-base font-bold text-[#1C1917]">
+        <div className="overflow-x-auto">
+          <table className="excel-table min-w-[680px] text-left text-xs sm:text-sm">
+            <thead>
+              <tr>
+                <th className="px-3 py-2">Name</th>
+                <th className="px-3 py-2 text-right">Group Share</th>
+                <th className="px-3 py-2 text-right">Shared-Only</th>
+                <th className="px-3 py-2 text-right">Total Share</th>
+                <th className="px-3 py-2 text-right">Paid to Akshat</th>
+                <th className="px-3 py-2 text-right">Baaki (Owes)</th>
+                <th className="px-3 py-2 text-center">Ledger</th>
+              </tr>
+            </thead>
+            <tbody>
+              {FRIENDS.map((friend) => {
+                const s = calc.summaries[friend];
+                return (
+                  <tr
+                    key={friend}
+                    onClick={() => onSelectPerson(friend)}
+                    className="cursor-pointer hover:bg-[#F0FDF4]/60"
+                  >
+                    <td className="px-3 py-2.5 font-semibold text-zinc-900">
                       {friend}
-                    </span>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-800 ring-1 ring-inset ring-amber-600/20">
-                      Baaki {formatINR(s.owesAkshat)}
-                    </span>
-                  </div>
-
-                  <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
-                    <div className="rounded-xl bg-[#FAF7F2] px-2.5 py-2">
-                      <div className="text-[#6B6257]">Total Share</div>
-                      <div className="font-mono-num mt-0.5 font-semibold text-[#1C1917]">
-                        {formatINR(s.totalShare)}
-                      </div>
-                    </div>
-                    <div className="rounded-xl bg-[#FAF7F2] px-2.5 py-2">
-                      <div className="text-[#6B6257]">Already Paid</div>
-                      <div className="font-mono-num mt-0.5 font-semibold text-emerald-700">
-                        {formatINRCompact(s.paidToAkshat)}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="mt-3">
-                  <div className="flex items-center justify-between text-[11px] text-[#6B6257]">
-                    <span>{pct}% paid</span>
-                    <span className="inline-flex items-center gap-0.5 font-medium text-[#C2592B] group-hover:translate-x-0.5 transition-transform">
-                      View ledger <ArrowRight className="h-3 w-3" />
-                    </span>
-                  </div>
-                  <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[#EFE9DD]">
-                    <div
-                      className="h-full rounded-full bg-[#115E59] transition-all"
-                      style={{ width: `${pct}%` }}
-                    />
-                  </div>
-                  {friend === 'Shubham' &&
-                    calc.bikeReimbursementToShubham > 0 && (
-                      <p className="mt-2 text-[11px] font-medium text-[#115E59]">
-                        + Akshat pays Shubham{' '}
-                        {formatINRCompact(calc.bikeReimbursementToShubham)}{' '}
-                        (bike)
-                      </p>
-                    )}
-                </div>
-              </button>
-            );
-          })}
-
-          {/* Akshat Organiser Card */}
-          <button
-            onClick={() => onSelectPerson('Akshat')}
-            className="group flex flex-col justify-between rounded-2xl border border-[#D8CFC0] bg-[#F6F1E7] p-4 text-left transition-all hover:-translate-y-0.5 hover:border-[#115E59]/50 hover:shadow-md"
-          >
-            <div>
-              <div className="flex items-center justify-between">
-                <span className="text-base font-bold text-[#1C1917]">
+                      {friend === 'Shubham' &&
+                        calc.bikeReimbursementToShubham > 0 && (
+                          <span className="ml-2 border border-teal-300 bg-teal-50 px-1.5 py-0.5 text-[10px] font-semibold text-teal-800">
+                            +₹{calc.bikeReimbursementToShubham} bike back
+                          </span>
+                        )}
+                    </td>
+                    <td className="font-mono-num px-3 py-2.5 text-right text-zinc-600">
+                      {formatINR(s.groupShare)}
+                    </td>
+                    <td className="font-mono-num px-3 py-2.5 text-right text-zinc-600">
+                      {s.sharedOnlyShare > 0
+                        ? formatINRCompact(s.sharedOnlyShare)
+                        : '—'}
+                    </td>
+                    <td className="font-mono-num px-3 py-2.5 text-right font-semibold text-zinc-900">
+                      {formatINR(s.totalShare)}
+                    </td>
+                    <td className="font-mono-num px-3 py-2.5 text-right font-medium text-emerald-700">
+                      {formatINRCompact(s.paidToAkshat)}
+                    </td>
+                    <td className="font-mono-num bg-amber-50/70 px-3 py-2.5 text-right font-bold text-amber-900">
+                      {formatINR(s.owesAkshat)}
+                    </td>
+                    <td className="px-3 py-2.5 text-center">
+                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#115E59]">
+                        Open <ArrowRight className="h-3 w-3" />
+                      </span>
+                    </td>
+                  </tr>
+                );
+              })}
+              <tr
+                onClick={() => onSelectPerson('Akshat')}
+                className="cursor-pointer bg-[#FAFAFA] hover:bg-zinc-100"
+              >
+                <td className="px-3 py-2.5 font-semibold text-zinc-900">
                   Akshat (Organiser)
-                </span>
-                <span className="inline-flex items-center rounded-full bg-[#115E59]/10 px-2.5 py-0.5 text-xs font-semibold text-[#115E59]">
+                </td>
+                <td className="font-mono-num px-3 py-2.5 text-right text-zinc-600">
+                  {formatINR(calc.summaries.Akshat.groupShare)}
+                </td>
+                <td className="font-mono-num px-3 py-2.5 text-right text-zinc-600">
+                  {formatINRCompact(calc.summaries.Akshat.sharedOnlyShare)}
+                </td>
+                <td className="font-mono-num px-3 py-2.5 text-right font-semibold text-zinc-900">
+                  {formatINR(calc.akshatPersonalShare)}
+                </td>
+                <td className="px-3 py-2.5 text-right text-xs text-zinc-500">
                   Paid upfront
-                </span>
-              </div>
-              <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
-                <div className="rounded-xl bg-white/80 px-2.5 py-2">
-                  <div className="text-[#6B6257]">Own Share</div>
-                  <div className="font-mono-num mt-0.5 font-semibold text-[#1C1917]">
-                    {formatINR(calc.akshatPersonalShare)}
-                  </div>
-                </div>
-                <div className="rounded-xl bg-white/80 px-2.5 py-2">
-                  <div className="text-[#6B6257]">Net Cash Back</div>
-                  <div className="font-mono-num mt-0.5 font-semibold text-[#115E59]">
-                    {formatINR(calc.akshatNetCashAfterReimbursement)}
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="mt-3 flex items-center justify-between text-[11px] text-[#6B6257]">
-              <span>Includes ₹580 petrol/toll share</span>
-              <span className="inline-flex items-center gap-0.5 font-medium text-[#115E59] group-hover:translate-x-0.5 transition-transform">
-                View ledger <ArrowRight className="h-3 w-3" />
-              </span>
-            </div>
-          </button>
+                </td>
+                <td className="font-mono-num px-3 py-2.5 text-right font-semibold text-[#115E59]">
+                  +{formatINR(calc.akshatNetCashAfterReimbursement)} net
+                </td>
+                <td className="px-3 py-2.5 text-center">
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#115E59]">
+                    Open <ArrowRight className="h-3 w-3" />
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </section>
 
-      {/* Charts Grid */}
+      {/* Flat Charts Grid */}
       <section className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        {/* Chart 1: Spending by Day */}
-        <div className="rounded-2xl border border-[#E6DFD3] bg-white p-5">
-          <h4 className="font-display text-base font-semibold text-[#1C1917]">
+        <div className="border border-zinc-300 bg-white p-4">
+          <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-700">
             Spending by Day
           </h4>
-          <p className="text-xs text-[#6B6257]">
-            30 Nov (Barsana & Vrindavan) was the peak spending day
-          </p>
-          <div className="mt-4 h-56 w-full">
+          <div className="mt-3 h-52 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={byDayData}>
                 <XAxis
                   dataKey="day"
-                  tick={{ fontSize: 12, fill: '#6B6257' }}
-                  axisLine={false}
+                  tick={{ fontSize: 11, fill: '#52525B' }}
+                  axisLine={{ stroke: '#D4D4D8' }}
                   tickLine={false}
                 />
                 <YAxis
-                  tick={{ fontSize: 11, fill: '#6B6257' }}
-                  axisLine={false}
+                  tick={{ fontSize: 11, fill: '#52525B' }}
+                  axisLine={{ stroke: '#D4D4D8' }}
                   tickLine={false}
                   tickFormatter={(v) => `₹${v}`}
                 />
                 <Tooltip
-                  formatter={(value) => [formatINR(Number(value ?? 0)), 'Spent']}
+                  formatter={(value) => [
+                    formatINR(Number(value ?? 0)),
+                    'Spent',
+                  ]}
                   contentStyle={{
-                    borderRadius: '12px',
-                    border: '1px solid #E6DFD3',
-                    backgroundColor: '#FFFDF9',
+                    borderRadius: '0px',
+                    border: '1px solid #D4D4D8',
+                    backgroundColor: '#FFFFFF',
                     fontSize: '12px',
                   }}
                 />
-                <Bar dataKey="amount" fill="#C2592B" radius={[8, 8, 0, 0]} />
+                <Bar dataKey="amount" fill="#115E59" radius={[0, 0, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
         </div>
 
-        {/* Chart 2: Spending by Category / Type */}
-        <div className="rounded-2xl border border-[#E6DFD3] bg-white p-5">
-          <h4 className="font-display text-base font-semibold text-[#1C1917]">
+        <div className="border border-zinc-300 bg-white p-4">
+          <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-700">
             Spending by Type
           </h4>
-          <p className="text-xs text-[#6B6257]">
-            Food & Chai, Bikes & Transport, Fuel & Tolls, Stay, Tickets
-          </p>
-          <div className="mt-4 h-56 w-full">
+          <div className="mt-3 h-52 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
                 <Pie
@@ -349,9 +308,9 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
                   nameKey="name"
                   cx="50%"
                   cy="50%"
-                  innerRadius={50}
-                  outerRadius={80}
-                  paddingAngle={3}
+                  innerRadius={45}
+                  outerRadius={75}
+                  paddingAngle={1}
                 >
                   {byTypeData.map((_, idx) => (
                     <Cell
@@ -363,9 +322,9 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
                 <Tooltip
                   formatter={(value) => formatINR(Number(value ?? 0))}
                   contentStyle={{
-                    borderRadius: '12px',
-                    border: '1px solid #E6DFD3',
-                    backgroundColor: '#FFFDF9',
+                    borderRadius: '0px',
+                    border: '1px solid #D4D4D8',
+                    backgroundColor: '#FFFFFF',
                     fontSize: '12px',
                   }}
                 />
@@ -375,56 +334,47 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
           </div>
         </div>
 
-        {/* Chart 3: Share vs Paid per Person */}
-        <div className="rounded-2xl border border-[#E6DFD3] bg-white p-5">
-          <h4 className="font-display text-base font-semibold text-[#1C1917]">
-            Each Person: Share vs Paid
+        <div className="border border-zinc-300 bg-white p-4">
+          <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-700">
+            Share vs Paid per Person
           </h4>
-          <p className="text-xs text-[#6B6257]">
-            Total share compared against payments received so far
-          </p>
-          <div className="mt-4 h-56 w-full">
+          <div className="mt-3 h-52 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={personShareVsPaidData}>
                 <XAxis
                   dataKey="name"
-                  tick={{ fontSize: 11, fill: '#6B6257' }}
-                  axisLine={false}
+                  tick={{ fontSize: 11, fill: '#52525B' }}
+                  axisLine={{ stroke: '#D4D4D8' }}
                   tickLine={false}
                 />
                 <YAxis
-                  tick={{ fontSize: 11, fill: '#6B6257' }}
-                  axisLine={false}
+                  tick={{ fontSize: 11, fill: '#52525B' }}
+                  axisLine={{ stroke: '#D4D4D8' }}
                   tickLine={false}
                   tickFormatter={(v) => `₹${v}`}
                 />
                 <Tooltip
                   formatter={(value) => formatINR(Number(value ?? 0))}
                   contentStyle={{
-                    borderRadius: '12px',
-                    border: '1px solid #E6DFD3',
-                    backgroundColor: '#FFFDF9',
+                    borderRadius: '0px',
+                    border: '1px solid #D4D4D8',
+                    backgroundColor: '#FFFFFF',
                     fontSize: '12px',
                   }}
                 />
-                <Legend wrapperStyle={{ fontSize: '12px' }} />
-                <Bar dataKey="Share" fill="#D97706" radius={[6, 6, 0, 0]} />
-                <Bar dataKey="Paid" fill="#115E59" radius={[6, 6, 0, 0]} />
+                <Legend wrapperStyle={{ fontSize: '11px' }} />
+                <Bar dataKey="Share" fill="#D97706" radius={[0, 0, 0, 0]} />
+                <Bar dataKey="Paid" fill="#115E59" radius={[0, 0, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
         </div>
 
-        {/* Chart 4: Group vs Shared-Only Split */}
-        <div className="rounded-2xl border border-[#E6DFD3] bg-white p-5">
-          <h4 className="font-display text-base font-semibold text-[#1C1917]">
+        <div className="border border-zinc-300 bg-white p-4">
+          <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-700">
             Group vs Shared-Only Split
           </h4>
-          <p className="text-xs text-[#6B6257]">
-            How the {formatINR(calc.totalTripExpense)} is partitioned across
-            split rules
-          </p>
-          <div className="mt-4 h-56 w-full">
+          <div className="mt-3 h-52 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
                 <Pie
@@ -433,9 +383,9 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
                   nameKey="name"
                   cx="50%"
                   cy="50%"
-                  innerRadius={50}
-                  outerRadius={80}
-                  paddingAngle={3}
+                  innerRadius={45}
+                  outerRadius={75}
+                  paddingAngle={1}
                 >
                   <Cell fill="#115E59" />
                   <Cell fill="#C2592B" />
@@ -444,13 +394,13 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
                 <Tooltip
                   formatter={(value) => formatINR(Number(value ?? 0))}
                   contentStyle={{
-                    borderRadius: '12px',
-                    border: '1px solid #E6DFD3',
-                    backgroundColor: '#FFFDF9',
+                    borderRadius: '0px',
+                    border: '1px solid #D4D4D8',
+                    backgroundColor: '#FFFFFF',
                     fontSize: '12px',
                   }}
                 />
-                <Legend wrapperStyle={{ fontSize: '12px' }} />
+                <Legend wrapperStyle={{ fontSize: '11px' }} />
               </PieChart>
             </ResponsiveContainer>
           </div>

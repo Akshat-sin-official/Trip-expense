@@ -61,11 +61,10 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
   const gangajali = expenses.find((e) => e.id === 'exp-gangajali');
 
   return (
-    <div className="space-y-5">
-      {/* Admin quick banner for Gangajali ₹50 */}
+    <div className="space-y-4">
       {isAdmin && gangajali && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#C2592B]/30 bg-[#FFF8F3] px-4 py-3 text-xs sm:text-sm">
-          <div className="flex items-center gap-2 text-[#7C2D12]">
+        <div className="flex flex-wrap items-center justify-between gap-3 border border-amber-300 bg-amber-50 px-4 py-2.5 text-xs">
+          <div className="flex items-center gap-2 text-amber-950">
             <Sparkles className="h-4 w-4 text-[#C2592B]" />
             <span>
               <strong>Admin Quick-Toggle:</strong> Gangajali ₹50 (29 Nov, Kotak
@@ -76,13 +75,13 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
           <div className="flex items-center gap-2">
             <button
               onClick={() => onToggleInclude(gangajali.id)}
-              className="rounded-xl bg-[#C2592B] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#9A3412]"
+              className="bg-[#C2592B] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#9A3412]"
             >
               {gangajali.include ? 'Exclude ₹50' : 'Include ₹50'}
             </button>
             <button
               onClick={onOpenAdminAdd}
-              className="inline-flex items-center gap-1 rounded-xl border border-[#E6DFD3] bg-white px-3 py-1.5 text-xs font-semibold text-[#1C1917] hover:bg-[#FAF7F2]"
+              className="inline-flex items-center gap-1 border border-zinc-300 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-900 hover:bg-zinc-50"
             >
               <Plus className="h-3.5 w-3.5" /> Add Expense
             </button>
@@ -90,24 +89,23 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
         </div>
       )}
 
-      {/* Filter Bar */}
-      <section className="rounded-2xl border border-[#E6DFD3] bg-white p-4 sm:p-5">
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <section className="border border-zinc-300 bg-white">
+        <div className="grid grid-cols-1 gap-2 border-b border-zinc-300 bg-[#F4F4F5] p-3 sm:grid-cols-2 lg:grid-cols-4">
           <div className="relative">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8C8275]" />
+            <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-400" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search item, mode, type..."
-              className="w-full rounded-xl border border-[#E6DFD3] bg-[#FAF7F2] py-2 pl-9 pr-3 text-sm text-[#1C1917] placeholder:text-[#8C8275] focus:border-[#C2592B] focus:outline-none"
+              className="w-full border border-zinc-300 bg-white py-1.5 pl-8 pr-3 text-xs text-zinc-900 placeholder:text-zinc-400 focus:border-[#115E59] focus:outline-none"
             />
           </div>
 
           <select
             value={dayFilter}
             onChange={(e) => setDayFilter(e.target.value)}
-            className="rounded-xl border border-[#E6DFD3] bg-[#FAF7F2] px-3 py-2 text-sm text-[#1C1917] focus:border-[#C2592B] focus:outline-none"
+            className="border border-zinc-300 bg-white px-2.5 py-1.5 text-xs text-zinc-900 focus:border-[#115E59] focus:outline-none"
           >
             {days.map((d) => (
               <option key={d} value={d}>
@@ -121,7 +119,7 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
             onChange={(e) =>
               setCatFilter(e.target.value as 'all' | ExpenseCategory)
             }
-            className="rounded-xl border border-[#E6DFD3] bg-[#FAF7F2] px-3 py-2 text-sm text-[#1C1917] focus:border-[#C2592B] focus:outline-none"
+            className="border border-zinc-300 bg-white px-2.5 py-1.5 text-xs text-zinc-900 focus:border-[#115E59] focus:outline-none"
           >
             <option value="all">All Categories</option>
             <option value="Group">Group (÷6)</option>
@@ -134,7 +132,7 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
             onChange={(e) =>
               setVerFilter(e.target.value as 'all' | VerificationStatus)
             }
-            className="rounded-xl border border-[#E6DFD3] bg-[#FAF7F2] px-3 py-2 text-sm text-[#1C1917] focus:border-[#C2592B] focus:outline-none"
+            className="border border-zinc-300 bg-white px-2.5 py-1.5 text-xs text-zinc-900 focus:border-[#115E59] focus:outline-none"
           >
             <option value="all">All Proof Status</option>
             <option value="verified">Bank Verified</option>
@@ -145,29 +143,29 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
           </select>
         </div>
 
-        <div className="mt-4 overflow-x-auto">
-          <table className="w-full min-w-[680px] text-left text-sm">
+        <div className="overflow-x-auto">
+          <table className="excel-table min-w-[680px] text-left text-xs sm:text-sm">
             <thead>
-              <tr className="border-b border-[#E6DFD3] text-xs font-semibold uppercase tracking-wider text-[#6B6257]">
-                {isAdmin && <th className="py-2.5 pr-3">Include</th>}
-                <th className="py-2.5 pr-3">Date</th>
-                <th className="py-2.5 pr-3">Item</th>
-                <th className="py-2.5 pr-3">Category</th>
-                <th className="py-2.5 pr-3">Paid Via</th>
-                <th className="py-2.5 pr-3">Status</th>
-                <th className="py-2.5 text-right">Amount</th>
+              <tr>
+                {isAdmin && <th className="px-3 py-2">Inc</th>}
+                <th className="px-3 py-2">Date</th>
+                <th className="px-3 py-2">Item</th>
+                <th className="px-3 py-2">Category</th>
+                <th className="px-3 py-2">Paid Via</th>
+                <th className="px-3 py-2">Status</th>
+                <th className="px-3 py-2 text-right">Amount</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#F0E9DC]">
+            <tbody>
               {filtered.map((e) => (
                 <tr
                   key={e.id}
-                  className={`transition-colors ${
-                    e.include ? 'hover:bg-[#FAF7F2]' : 'bg-stone-50/70 opacity-55'
-                  }`}
+                  className={
+                    e.include ? 'hover:bg-zinc-50' : 'bg-zinc-100/70 opacity-55'
+                  }
                 >
                   {isAdmin && (
-                    <td className="py-3 pr-3">
+                    <td className="px-3 py-2">
                       <button
                         onClick={() => onToggleInclude(e.id)}
                         title={
@@ -176,61 +174,61 @@ export const ExpensesTab: React.FC<ExpensesTabProps> = ({
                         className="text-[#115E59] hover:opacity-80"
                       >
                         {e.include ? (
-                          <ToggleRight className="h-6 w-6 text-[#115E59]" />
+                          <ToggleRight className="h-5 w-5 text-[#115E59]" />
                         ) : (
-                          <ToggleLeft className="h-6 w-6 text-stone-400" />
+                          <ToggleLeft className="h-5 w-5 text-zinc-400" />
                         )}
                       </button>
                     </td>
                   )}
-                  <td className="py-3 pr-3 text-xs font-medium text-[#6B6257] whitespace-nowrap">
+                  <td className="px-3 py-2 text-xs font-medium text-zinc-600 whitespace-nowrap">
                     {e.date}
                   </td>
-                  <td className="py-3 pr-3">
+                  <td className="px-3 py-2">
                     <div
                       className={`font-medium ${
                         e.include
-                          ? 'text-[#1C1917]'
-                          : 'line-through text-stone-500'
+                          ? 'text-zinc-900'
+                          : 'line-through text-zinc-500'
                       }`}
                     >
                       {e.item}
                     </div>
-                    <div className="text-[11px] text-[#8C8275]">{e.type}</div>
+                    <div className="text-[11px] text-zinc-500">{e.type}</div>
                   </td>
-                  <td className="py-3 pr-3">
+                  <td className="px-3 py-2">
                     <span
-                      className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-medium ${
+                      className={`inline-block border px-2 py-0.5 text-[11px] font-medium ${
                         e.category === 'Group'
-                          ? 'bg-[#F3EDE2] text-[#44403C]'
-                          : 'bg-[#C2592B]/10 text-[#9A3412]'
+                          ? 'border-zinc-300 bg-zinc-100 text-zinc-700'
+                          : 'border-amber-300 bg-amber-50 text-amber-900'
                       }`}
                     >
                       {e.category}
                     </span>
                   </td>
-                  <td className="py-3 pr-3 text-xs text-[#57534E]">
+                  <td className="px-3 py-2 text-xs text-zinc-600">
                     {e.paidViaLabel}
                   </td>
-                  <td className="py-3 pr-3">
+                  <td className="px-3 py-2">
                     <ExpenseStatusBadge status={e.verificationStatus} />
                   </td>
-                  <td className="font-mono-num py-3 text-right font-semibold text-[#1C1917]">
+                  <td className="font-mono-num px-3 py-2 text-right font-semibold text-zinc-900">
                     {formatINRCompact(e.amount)}
                   </td>
                 </tr>
               ))}
             </tbody>
             <tfoot>
-              <tr className="border-t-2 border-[#D8CFC0] bg-[#FAF7F2] font-semibold">
+              <tr className="bg-[#F4F4F5] font-bold">
                 <td
                   colSpan={isAdmin ? 6 : 5}
-                  className="py-3 pl-2 text-xs uppercase tracking-wider text-[#6B6257]"
+                  className="px-3 py-2.5 text-xs uppercase tracking-wider text-zinc-700"
                 >
-                  Filtered Included Total ({filtered.filter((e) => e.include).length}{' '}
-                  items)
+                  Filtered Included Total (
+                  {filtered.filter((e) => e.include).length} rows)
                 </td>
-                <td className="font-mono-num py-3 pr-1 text-right text-base text-[#1C1917]">
+                <td className="font-mono-num px-3 py-2.5 text-right text-sm text-zinc-950">
                   {formatINR(filteredIncludedSum)}
                 </td>
               </tr>

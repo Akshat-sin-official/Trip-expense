@@ -137,33 +137,32 @@ export const AdminModal: React.FC<AdminModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-xs">
-      <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-[#E6DFD3] bg-[#FFFDF9] p-6 shadow-2xl">
-        <div className="flex items-center justify-between border-b border-[#E6DFD3] pb-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
+      <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto border border-zinc-400 bg-white p-5">
+        <div className="flex items-center justify-between border-b border-zinc-300 pb-3">
           <div>
-            <h3 className="font-display text-xl font-semibold text-[#1C1917]">
+            <h3 className="text-base font-bold text-zinc-900">
               Admin Controls & Export
             </h3>
-            <p className="text-xs text-[#6B6257]">
+            <p className="text-xs text-zinc-500">
               Add expenses or payments, export JSON/CSV, or reset to Excel
               defaults
             </p>
           </div>
           <button
             onClick={onClose}
-            className="rounded-full p-2 text-[#6B6257] hover:bg-[#F3EDE2]"
+            className="border border-zinc-300 p-1.5 text-zinc-600 hover:bg-zinc-100"
           >
-            <X className="h-5 w-5" />
+            <X className="h-4 w-4" />
           </button>
         </div>
 
-        <div className="mt-5 grid grid-cols-1 gap-6 md:grid-cols-2">
-          {/* Add Expense */}
+        <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
           <form
             onSubmit={handleAddExp}
-            className="space-y-3 rounded-2xl border border-[#E6DFD3] bg-[#FAF7F2] p-4"
+            className="space-y-2.5 border border-zinc-300 bg-[#FAFAFA] p-4"
           >
-            <h4 className="text-sm font-bold text-[#1C1917]">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-700">
               Add New Expense
             </h4>
             <input
@@ -171,7 +170,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({
               placeholder="Item name (e.g. Lassi)"
               value={item}
               onChange={(e) => setItem(e.target.value)}
-              className="w-full rounded-xl border border-[#E6DFD3] bg-white px-3 py-2 text-sm"
+              className="w-full border border-zinc-300 bg-white px-2.5 py-1.5 text-sm"
               required
             />
             <div className="grid grid-cols-2 gap-2">
@@ -181,7 +180,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({
                 placeholder="Amount ₹"
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
-                className="w-full rounded-xl border border-[#E6DFD3] bg-white px-3 py-2 text-sm"
+                className="w-full border border-zinc-300 bg-white px-2.5 py-1.5 text-sm"
                 required
               />
               <input
@@ -189,13 +188,13 @@ export const AdminModal: React.FC<AdminModalProps> = ({
                 placeholder="Date (e.g. 30 Nov)"
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
-                className="w-full rounded-xl border border-[#E6DFD3] bg-white px-3 py-2 text-sm"
+                className="w-full border border-zinc-300 bg-white px-2.5 py-1.5 text-sm"
               />
             </div>
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value as ExpenseCategory)}
-              className="w-full rounded-xl border border-[#E6DFD3] bg-white px-3 py-2 text-sm"
+              className="w-full border border-zinc-300 bg-white px-2.5 py-1.5 text-sm"
             >
               <option value="Group">Group (÷6)</option>
               <option value="Akshat+Abhiraj only">Akshat+Abhiraj only</option>
@@ -205,7 +204,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({
               <select
                 value={type}
                 onChange={(e) => setType(e.target.value as ExpenseType)}
-                className="w-full rounded-xl border border-[#E6DFD3] bg-white px-3 py-2 text-sm"
+                className="w-full border border-zinc-300 bg-white px-2.5 py-1.5 text-sm"
               >
                 <option value="Food & Chai">Food & Chai</option>
                 <option value="Fuel & Tolls">Fuel & Tolls</option>
@@ -216,7 +215,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({
               <select
                 value={paidVia}
                 onChange={(e) => setPaidVia(e.target.value)}
-                className="w-full rounded-xl border border-[#E6DFD3] bg-white px-3 py-2 text-sm"
+                className="w-full border border-zinc-300 bg-white px-2.5 py-1.5 text-sm"
               >
                 <option value="Bank">Bank</option>
                 <option value="CC">CC</option>
@@ -225,18 +224,17 @@ export const AdminModal: React.FC<AdminModalProps> = ({
             </div>
             <button
               type="submit"
-              className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#1C1917] py-2 text-xs font-semibold text-white hover:bg-[#332E2A]"
+              className="inline-flex w-full items-center justify-center gap-1.5 bg-zinc-900 py-2 text-xs font-semibold text-white hover:bg-zinc-800"
             >
               <Plus className="h-4 w-4" /> Add Expense
             </button>
           </form>
 
-          {/* Add Payment */}
           <form
             onSubmit={handleAddPay}
-            className="space-y-3 rounded-2xl border border-[#E6DFD3] bg-[#FAF7F2] p-4"
+            className="space-y-2.5 border border-zinc-300 bg-[#FAFAFA] p-4"
           >
-            <h4 className="text-sm font-bold text-[#1C1917]">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-700">
               Record Friend Payment
             </h4>
             <select
@@ -244,7 +242,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({
               onChange={(e) =>
                 setPayFrom(e.target.value as Exclude<PersonName, 'Akshat'>)
               }
-              className="w-full rounded-xl border border-[#E6DFD3] bg-white px-3 py-2 text-sm"
+              className="w-full border border-zinc-300 bg-white px-2.5 py-1.5 text-sm"
             >
               {FRIENDS.map((f) => (
                 <option key={f} value={f}>
@@ -259,7 +257,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({
                 placeholder="Amount ₹"
                 value={payAmount}
                 onChange={(e) => setPayAmount(e.target.value)}
-                className="w-full rounded-xl border border-[#E6DFD3] bg-white px-3 py-2 text-sm"
+                className="w-full border border-zinc-300 bg-white px-2.5 py-1.5 text-sm"
                 required
               />
               <input
@@ -267,7 +265,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({
                 placeholder="Date (e.g. 02 Dec)"
                 value={payDate}
                 onChange={(e) => setPayDate(e.target.value)}
-                className="w-full rounded-xl border border-[#E6DFD3] bg-white px-3 py-2 text-sm"
+                className="w-full border border-zinc-300 bg-white px-2.5 py-1.5 text-sm"
               />
             </div>
             <input
@@ -275,39 +273,38 @@ export const AdminModal: React.FC<AdminModalProps> = ({
               placeholder="Mode (e.g. UPI (Slice))"
               value={payMode}
               onChange={(e) => setPayMode(e.target.value)}
-              className="w-full rounded-xl border border-[#E6DFD3] bg-white px-3 py-2 text-sm"
+              className="w-full border border-zinc-300 bg-white px-2.5 py-1.5 text-sm"
             />
             <button
               type="submit"
-              className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#115E59] py-2 text-xs font-semibold text-white hover:bg-[#0F4C48]"
+              className="inline-flex w-full items-center justify-center gap-1.5 bg-[#115E59] py-2 text-xs font-semibold text-white hover:bg-[#0F4C48]"
             >
               <Plus className="h-4 w-4" /> Add Payment
             </button>
           </form>
         </div>
 
-        {/* Export & Reset */}
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#E6DFD3] pt-4">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-zinc-300 pt-4">
           <div className="flex flex-wrap gap-2">
             <button
               onClick={exportJSON}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#E6DFD3] bg-white px-3.5 py-2 text-xs font-semibold text-[#1C1917] hover:bg-[#F3EDE2]"
+              className="inline-flex items-center gap-1.5 border border-zinc-300 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-800 hover:bg-zinc-100"
             >
-              <FileJson className="h-4 w-4 text-[#C2592B]" />
+              <FileJson className="h-3.5 w-3.5 text-[#C2592B]" />
               Export JSON
             </button>
             <button
               onClick={exportCSV}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#E6DFD3] bg-white px-3.5 py-2 text-xs font-semibold text-[#1C1917] hover:bg-[#F3EDE2]"
+              className="inline-flex items-center gap-1.5 border border-zinc-300 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-800 hover:bg-zinc-100"
             >
-              <FileSpreadsheet className="h-4 w-4 text-[#115E59]" />
+              <FileSpreadsheet className="h-3.5 w-3.5 text-[#115E59]" />
               Export CSV (Excel)
             </button>
           </div>
 
           <button
             onClick={onReset}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-semibold text-rose-800 hover:bg-rose-100"
+            className="inline-flex items-center gap-1.5 border border-rose-300 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-800 hover:bg-rose-100"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             Reset to Original Excel

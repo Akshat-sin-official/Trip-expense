@@ -2,20 +2,21 @@
 
 @layer base {
   :root {
-    --font-display: 'Fraunces', Georgia, serif;
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, monospace;
   }
 
   body {
     font-family: var(--font-sans);
-    background-color: #FAF7F2;
-    color: #1C1917;
+    background-color: #F7F7F5;
+    color: #18181B;
   }
 }
 
 .font-display {
   font-family: var(--font-display);
+  letter-spacing: -0.02em;
 }
 
 .font-mono-num {
@@ -23,24 +24,32 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Subtle warm ledger paper dot grid */
-.bg-ledger-dots {
-  background-image: radial-gradient(#D6CFC2 1px, transparent 1px);
-  background-size: 20px 20px;
+/* Crisp Excel-like table gridlines */
+.excel-table {
+  border-collapse: collapse;
+  width: 100%;
+}
+.excel-table th,
+.excel-table td {
+  border: 1px solid #E4E4E7;
+}
+.excel-table thead th {
+  background-color: #F4F4F5;
+  color: #3F3F46;
+  font-weight: 600;
 }
 
-/* Custom scrollbar for clean light UI */
+/* Custom flat scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #F3EDE2;
+  background: #F4F4F5;
 }
 ::-webkit-scrollbar-thumb {
-  background: #C9BFA9;
-  border-radius: 9999px;
+  background: #D4D4D8;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #A89C84;
+  background: #A1A1AA;
 }

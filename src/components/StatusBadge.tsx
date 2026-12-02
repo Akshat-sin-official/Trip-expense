@@ -15,36 +15,36 @@ export const ExpenseStatusBadge: React.FC<{ status: VerificationStatus }> = ({
   switch (status) {
     case 'verified':
       return (
-        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-800 ring-1 ring-inset ring-emerald-600/20">
-          <CheckCircle2 className="h-3 w-3 text-emerald-600" />
+        <span className="inline-flex items-center gap-1 border border-emerald-300 bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-800">
+          <CheckCircle2 className="h-3 w-3 text-emerald-700" />
           Verified
         </span>
       );
     case 'cc':
       return (
-        <span className="inline-flex items-center gap-1 rounded-full bg-stone-100 px-2.5 py-0.5 text-xs font-medium text-stone-700 ring-1 ring-inset ring-stone-500/20">
-          <CreditCard className="h-3 w-3 text-stone-500" />
-          Credit Card
+        <span className="inline-flex items-center gap-1 border border-zinc-300 bg-zinc-100 px-2 py-0.5 text-[11px] font-semibold text-zinc-700">
+          <CreditCard className="h-3 w-3 text-zinc-500" />
+          CC
         </span>
       );
     case 'cash':
       return (
-        <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-medium text-amber-800 ring-1 ring-inset ring-amber-600/20">
-          <Banknote className="h-3 w-3 text-amber-600" />
+        <span className="inline-flex items-center gap-1 border border-amber-300 bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-800">
+          <Banknote className="h-3 w-3 text-amber-700" />
           Cash
         </span>
       );
     case 'reimbursement':
       return (
-        <span className="inline-flex items-center gap-1 rounded-full bg-teal-50 px-2.5 py-0.5 text-xs font-medium text-teal-800 ring-1 ring-inset ring-teal-600/20">
-          <ArrowLeftRight className="h-3 w-3 text-teal-600" />
+        <span className="inline-flex items-center gap-1 border border-teal-300 bg-teal-50 px-2 py-0.5 text-[11px] font-semibold text-teal-800">
+          <ArrowLeftRight className="h-3 w-3 text-teal-700" />
           Shubham Paid
         </span>
       );
     case 'unverified':
       return (
-        <span className="inline-flex items-center gap-1 rounded-full bg-rose-50 px-2.5 py-0.5 text-xs font-medium text-rose-800 ring-1 ring-inset ring-rose-600/20">
-          <AlertTriangle className="h-3 w-3 text-rose-600" />
+        <span className="inline-flex items-center gap-1 border border-rose-300 bg-rose-50 px-2 py-0.5 text-[11px] font-semibold text-rose-800">
+          <AlertTriangle className="h-3 w-3 text-rose-700" />
           Unverified
         </span>
       );
@@ -57,23 +57,23 @@ export const PaymentStatusBadge: React.FC<{
 }> = ({ status, isCash }) => {
   if (status === 'verified') {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-800 ring-1 ring-inset ring-emerald-600/20">
-        <CheckCircle2 className="h-3 w-3 text-emerald-600" />
-        Verified in Statement
+      <span className="inline-flex items-center gap-1 border border-emerald-300 bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-800">
+        <CheckCircle2 className="h-3 w-3 text-emerald-700" />
+        Verified
       </span>
     );
   }
   if (status === 'not_found') {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-medium text-amber-800 ring-1 ring-inset ring-amber-600/20">
-        <Banknote className="h-3 w-3 text-amber-600" />
-        {isCash ? 'Cash (No Statement)' : 'Not Found'}
+      <span className="inline-flex items-center gap-1 border border-amber-300 bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-800">
+        <Banknote className="h-3 w-3 text-amber-700" />
+        {isCash ? 'Cash (No Proof)' : 'Not Found'}
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center gap-1 rounded-full bg-rose-50 px-2.5 py-0.5 text-xs font-medium text-rose-800 ring-1 ring-inset ring-rose-600/20">
-      <HelpCircle className="h-3 w-3 text-rose-600" />
+    <span className="inline-flex items-center gap-1 border border-rose-300 bg-rose-50 px-2 py-0.5 text-[11px] font-semibold text-rose-800">
+      <HelpCircle className="h-3 w-3 text-rose-700" />
       Needs Review
     </span>
   );

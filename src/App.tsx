@@ -8,7 +8,7 @@ import {
   Lock,
   Unlock,
   SlidersHorizontal,
-  MapPin,
+  FileSpreadsheet,
 } from 'lucide-react';
 import { ExpenseItem, FriendPayment, PersonName } from './types';
 import {
@@ -55,7 +55,6 @@ export function App() {
   const [isAdmin, setIsAdmin] = useState(false);
   const [adminModalOpen, setAdminModalOpen] = useState(false);
 
-  // Sync ?person= and ?admin=1 from URL on mount
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const personParam = params.get('person');
@@ -148,45 +147,45 @@ export function App() {
     {
       id: 'overview',
       label: 'Overview',
-      icon: <LayoutDashboard className="h-4 w-4" />,
+      icon: <LayoutDashboard className="h-3.5 w-3.5" />,
     },
     {
       id: 'myshare',
       label: 'My Share',
-      icon: <UserCheck className="h-4 w-4" />,
+      icon: <UserCheck className="h-3.5 w-3.5" />,
     },
     {
       id: 'verify',
       label: 'Verify',
-      icon: <ShieldCheck className="h-4 w-4" />,
+      icon: <ShieldCheck className="h-3.5 w-3.5" />,
     },
     {
       id: 'expenses',
       label: 'Expenses',
-      icon: <Receipt className="h-4 w-4" />,
+      icon: <Receipt className="h-3.5 w-3.5" />,
     },
     {
       id: 'settle',
       label: 'Settle Up',
-      icon: <Handshake className="h-4 w-4" />,
+      icon: <Handshake className="h-3.5 w-3.5" />,
     },
   ];
 
   return (
-    <div className="min-h-screen bg-[#FAF7F2] bg-ledger-dots pb-24 md:pb-12">
-      {/* Top Editorial Header */}
-      <header className="sticky top-0 z-30 border-b border-[#E6DFD3] bg-[#FAF7F2]/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#C2592B] text-white shadow-sm">
-              <MapPin className="h-5 w-5" />
+    <div className="min-h-screen bg-[#F7F7F5] pb-20 text-[#18181B] md:pb-10">
+      {/* Flat Spreadsheet Top Bar */}
+      <header className="sticky top-0 z-30 border-b border-zinc-300 bg-white">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-8 w-8 items-center justify-center border border-[#0F5132] bg-[#115E59] text-white">
+              <FileSpreadsheet className="h-4 w-4" />
             </div>
             <div>
-              <h1 className="font-display text-lg font-semibold leading-tight text-[#1C1917] sm:text-xl">
+              <h1 className="font-display text-base font-bold leading-tight text-zinc-900 sm:text-lg">
                 {TRIP_META.title}
               </h1>
-              <p className="text-[11px] font-medium text-[#6B6257] sm:text-xs">
-                {TRIP_META.dates} · 6 Friends · Organised by Akshat
+              <p className="text-[11px] font-medium text-zinc-500">
+                {TRIP_META.dates} · 6 Friends · Organiser: Akshat
               </p>
             </div>
           </div>
@@ -195,7 +194,7 @@ export function App() {
             {isAdmin && (
               <button
                 onClick={() => setAdminModalOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#C2592B] px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs hover:bg-[#9A3412]"
+                className="inline-flex items-center gap-1.5 border border-[#9A3412] bg-[#C2592B] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#9A3412]"
               >
                 <SlidersHorizontal className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">Manage / Export</span>
@@ -204,15 +203,15 @@ export function App() {
             <button
               onClick={toggleAdmin}
               title={isAdmin ? 'Exit Admin Mode' : 'Unlock Admin Mode'}
-              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
+              className={`inline-flex items-center gap-1.5 border px-3 py-1.5 text-xs font-semibold transition-colors ${
                 isAdmin
-                  ? 'bg-emerald-50 text-emerald-800 ring-1 ring-emerald-600/20'
-                  : 'border border-[#E6DFD3] bg-white text-[#57534E] hover:text-[#1C1917]'
+                  ? 'border-emerald-400 bg-emerald-50 text-emerald-800'
+                  : 'border-zinc-300 bg-zinc-50 text-zinc-700 hover:bg-zinc-100'
               }`}
             >
               {isAdmin ? (
                 <>
-                  <Unlock className="h-3.5 w-3.5 text-emerald-600" />
+                  <Unlock className="h-3.5 w-3.5 text-emerald-700" />
                   <span className="hidden sm:inline">Admin On</span>
                 </>
               ) : (
@@ -225,19 +224,19 @@ export function App() {
           </div>
         </div>
 
-        {/* Desktop Pill Navigation */}
-        <div className="mx-auto hidden max-w-6xl px-6 pb-3 md:block">
-          <nav className="inline-flex gap-1 rounded-full border border-[#E6DFD3] bg-white p-1 shadow-2xs">
+        {/* Excel-style Sheet Tabs (Desktop) */}
+        <div className="mx-auto hidden max-w-6xl border-t border-zinc-200 bg-[#F4F4F5] px-6 md:block">
+          <nav className="flex">
             {navItems.map((item) => {
               const active = activeTab === item.id;
               return (
                 <button
                   key={item.id}
                   onClick={() => setActiveTab(item.id)}
-                  className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold transition-all ${
+                  className={`inline-flex items-center gap-2 border-r border-zinc-300 px-4 py-2 text-xs font-semibold transition-colors ${
                     active
-                      ? 'bg-[#1C1917] text-[#FAF7F2] shadow-xs'
-                      : 'text-[#57534E] hover:bg-[#FAF7F2] hover:text-[#1C1917]'
+                      ? 'border-b-2 border-b-[#115E59] bg-white text-[#115E59]'
+                      : 'text-zinc-600 hover:bg-zinc-200/60 hover:text-zinc-900'
                   }`}
                 >
                   {item.icon}
@@ -250,7 +249,7 @@ export function App() {
       </header>
 
       {/* Main Content */}
-      <main className="mx-auto max-w-6xl px-4 pt-6 sm:px-6">
+      <main className="mx-auto max-w-6xl px-4 pt-5 sm:px-6">
         {activeTab === 'overview' && (
           <OverviewTab
             expenses={expenses}
@@ -281,19 +280,19 @@ export function App() {
         {activeTab === 'settle' && <SettlementTab calc={calc} />}
       </main>
 
-      {/* Mobile Bottom Navigation */}
-      <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-[#E6DFD3] bg-[#FFFDF9]/95 px-2 py-1.5 backdrop-blur-md md:hidden">
-        <div className="mx-auto flex max-w-md items-center justify-around">
+      {/* Flat Mobile Bottom Sheet Tabs */}
+      <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-zinc-300 bg-white md:hidden">
+        <div className="grid grid-cols-5 divide-x divide-zinc-200">
           {navItems.map((item) => {
             const active = activeTab === item.id;
             return (
               <button
                 key={item.id}
                 onClick={() => setActiveTab(item.id)}
-                className={`flex flex-col items-center gap-0.5 rounded-xl px-3 py-1.5 text-[11px] font-semibold transition-colors ${
+                className={`flex flex-col items-center gap-0.5 py-2 text-[11px] font-semibold transition-colors ${
                   active
-                    ? 'text-[#C2592B]'
-                    : 'text-[#6B6257] hover:text-[#1C1917]'
+                    ? 'border-t-2 border-t-[#115E59] bg-[#F0FDF4]/60 text-[#115E59]'
+                    : 'text-zinc-600 hover:bg-zinc-50'
                 }`}
               >
                 {item.icon}
